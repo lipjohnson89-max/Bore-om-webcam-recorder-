@@ -1,0 +1,86 @@
+VIDEO RECORDER STUDIO - USAGE GUIDE
+===================================
+
+Run
+---
+python launch_recorder.py
+
+Quick Start
+-----------
+1) Open Quick Setup.
+2) Choose a source scene:
+   - camera
+   - screen
+   - studio
+   - dual
+   - remote_camera (from Sources tab / Selection menu)
+3) Choose quality, export preset, countdown, and audio options.
+4) Click Apply Setup.
+5) Click Record.
+6) Click Stop to finalize export to MP4.
+7) Open Library to review recent outputs.
+
+Core Workflow Areas
+-------------------
+- Session: recording controls, status, and quick workflow controls.
+- Sources: camera, mic, and remote source selection.
+- Editor: visual/audio adjustments and plugin effects.
+- Timeline: trim clips and stitch multiple clips.
+- Streaming: start/stop HTTPS preview stream.
+- Library: open recent output files quickly.
+- Settings: ffmpeg path, output folder, FPS, stream port, and related options.
+
+Layout Modes
+------------
+Choose from the layout dropdown or View -> Layout:
+- balanced: standard preview + workspace split.
+- focus: preview-forward layout, reduced workspace chrome.
+- compact: simplified quick actions panel with preview.
+- wide_preview: extra width for preview.
+- wide_workspace: extra width for workspace tools.
+- stacked_top: vertical stack with preview above workspace.
+- stacked_bottom: vertical stack with workspace above preview.
+- preview_right: preview on right side, workspace on left.
+
+Recording + Export
+------------------
+- Live preview can be popped out into a separate window.
+- Screenshot captures current preview frame.
+- Stop recording runs ffmpeg export/mux pipeline.
+- Export presets support standard, YouTube, social vertical, and square variants.
+- Audio processing options include gain, gate, reduction, EQ, compression, limiter, and normalize.
+
+Streaming Server
+----------------
+- Built-in HTTPS streaming server runs from the app.
+- The service binds to all network interfaces (0.0.0.0), so LAN devices can connect.
+- Streaming tab fields:
+  - Port: server port (default 5000)
+  - URL: active stream URL
+  - Password: login password for viewer page
+  - Public domain (optional): custom domain URL shown for external access
+- External domain access is supported when network routing is configured:
+  - point domain DNS to your public IP
+  - configure router/NAT port forwarding to the app host/port
+  - preferred: use a reverse proxy with a trusted TLS certificate
+- If you expose stream publicly, rotate password and limit firewall access.
+
+Effects and Plugins
+-------------------
+- Built-in effects can be enabled/disabled from editor controls.
+- External effects can be added under:
+  plugins/effects
+- Use "Reload Plugins" after adding/updating plugin files.
+
+Help + Info
+-----------
+- File -> Project Info: dependency/source attribution and project details.
+- Help menu / Help button: opens Help Center with Usage + README + Project Info.
+- Diagnostics is available from File.
+
+Notes
+-----
+- Settings are stored in settings.json in this project folder.
+- The browser stream uses a self-signed certificate (first-time browser warning is expected).
+- ffmpeg is required for final MP4 export.
+- This project is open source and should keep third-party attribution when distributed.
